@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "src": "/project/([^/]+)", "dest": "/detail.html" },
+    { "src": "/projects", "dest": "/projects.html" },
+    { "src": "/detail", "dest": "/detail.html" },
+    { "handle": "filesystem" }
+  ]
+}

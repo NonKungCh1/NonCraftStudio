@@ -1,0 +1,6 @@
+index.html 16048
+projects.html 16716
+project.html 14180
+vercel.json 184
+assets/style.css 2400
+assets/app.js 23232

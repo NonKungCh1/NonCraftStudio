@@ -1,0 +1,18 @@
+{
+  "name": "NonKungCh Hub",
+  "short_name": "NKC Hub",
+  "description": "ระบบแจ้งเตือนและรวมลิงก์อัปเดตผลงาน Mod, Shader, Plugin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "https://cdn.modrinth.com/data/htdOJhsU/bd915385bf40feb71843073b8dea529ffd90b1d0_96.webp",
+      "sizes": "96x96",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ],
+  "gcm_sender_id": "103953800507"
+}

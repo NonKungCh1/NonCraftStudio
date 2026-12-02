@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรเจกทั้งหมด — NonKungCh Hub</title>
+    <meta name="description" content="รายการโปรเจกต์ Mod, Shader และ Resource Pack ทั้งหมดของ NonKungCh พร้อมวันที่อัปเดตและลิงก์ดาวน์โหลด">
+    <meta name="theme-color" content="#10b981">
+    <link rel="manifest" href="/manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Kanit', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        brand: {
+                            curse: '#F16436',
+                            modrinth: '#00AF5C',
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            cardHover: '#334155',
+                            accent: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center space-x-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-bold text-slate-900 text-xl shadow-lg shadow-emerald-500/20">
+                    NKC
+                </div>
+                <div>
+                    <div class="text-lg font-bold tracking-wide text-white leading-tight flex items-center gap-2">
+                        NonKungCh Hub
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-ping"></span> Live
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 hidden sm:block">ระบบแจ้งเตือนและรวมลิงก์อัปเดตผลงาน</p>
+                </div>
+            </a>
+
+            <nav class="flex items-center gap-1 sm:gap-2 text-xs font-semibold">
+                <a href="/" data-nav="/" class="px-3 py-2 rounded-lg transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-bell"></i> <span>อัปเดตล่าสุด</span>
+                </a>
+                <a href="/projects" data-nav="/projects" class="px-3 py-2 rounded-lg transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-layer-group"></i> <span>โปรเจกทั้งหมด</span>
+                </a>
+                <span class="hidden md:block w-px h-6 bg-slate-800 mx-1"></span>
+                <a href="https://modrinth.com/user/NonKungCh" target="_blank" rel="noopener noreferrer"
+                   class="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 transition-all">
+                    <i class="fa-solid fa-cube"></i> Modrinth
+                </a>
+                <a href="https://www.curseforge.com/members/nonkungch/projects" target="_blank" rel="noopener noreferrer"
+                   class="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition-all">
+                    <i class="fa-solid fa-fire"></i> CurseForge
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Loading indicator -->
+        <div id="loading-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl text-center">
+                <div class="w-16 h-16 mx-auto mb-4 relative">
+                    <div class="absolute inset-0 rounded-full border-4 border-emerald-500 border-t-transparent animate-spin"></div>
+                    <div class="absolute inset-2 rounded-full bg-emerald-500/20"></div>
+                </div>
+                <p class="text-emerald-400 font-semibold">กำลังโหลดโปรเจก...</p>
+            </div>
+        </div>
+
+        <!-- AI Assistant Button -->
+        <button id="ai-assistant-btn" onclick="toggleAIAssistant()" 
+                class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 shadow-2xl shadow-indigo-500/30 flex items-center justify-center text-white text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-robot"></i>
+            <span id="ai-bubble" class="hidden absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-[10px] font-bold">1</span>
+        </button>
+
+        <!-- AI Assistant Panel -->
+        <div id="ai-assistant-panel" class="hidden fixed bottom-20 right-6 z-50 w-80 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl">
+            <div class="bg-slate-800 rounded-t-2xl p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">AI Assistant</h3>
+                        <p class="text-[10px] text-slate-400">ช่วยเหลือและวิเคราะห์โปรเจก</p>
+                    </div>
+                </div>
+                <button onclick="toggleAIAssistant()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div id="ai-content" class="p-4 h-64 overflow-y-auto">
+                <div id="ai-messages" class="space-y-3"></div>
+            </div>
+            <div class="p-3 border-t border-slate-700">
+                <div class="relative">
+                    <input id="ai-input" type="text" placeholder="ถาม AI... (เช่น: โปรเจกใดนิยมสุด)"
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                    <i class="fa-solid fa-microphone absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm cursor-pointer hover:text-indigo-400"></i>
+                    <button onclick="sendToAI()" 
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-400 hover:text-indigo-300">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-800 p-6 md:p-8 shadow-2xl">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute right-1/3 -top-10 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div class="relative shrink-0">
+                        <img src="https://cdn.modrinth.com/data/htdOJhsU/bd915385bf40feb71843073b8dea529ffd90b1d0_96.webp"
+                             alt="NonKungCh Profile"
+                             class="w-20 h-20 rounded-2xl object-cover ring-2 ring-emerald-500/50 shadow-xl">
+                        <span class="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-500 rounded-full border-2 border-slate-900 badge-pulse"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h1 class="text-2xl font-extrabold text-white">โปรเจกทั้งหมด</h1>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">Catalog</span>
+                        </div>
+                        <p class="text-sm text-slate-400 mt-1 max-w-xl">
+                            รายการโปรเจกต์ทั้งหมดของ NonKungCh กดที่การ์ดเพื่อดูรายละเอียด ประวัติเวอร์ชัน และลิงก์ดาวน์โหลด
+                        </p>
+                        <a href="/" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+                            <i class="fa-solid fa-bell"></i> ไปหน้าอัปเดตล่าสุด
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 w-full lg:w-auto justify-around">
+                    <div class="text-center px-3">
+                        <div id="stat-total-projects" class="text-xl font-bold text-white">–</div>
+                        <div class="text-xs text-slate-400">โครงการทั้งหมด</div>
+                    </div>
+                    <div class="h-8 w-px bg-slate-800"></div>
+                    <div class="text-center px-3">
+                        <div id="stat-total-downloads" class="text-xl font-bold text-emerald-400">–</div>
+                        <div class="text-xs text-slate-400">ยอดดาวน์โหลดรวม</div>
+                    </div>
+                    <div class="h-8 w-px bg-slate-800"></div>
+                    <div class="text-center px-3">
+                        <div id="stat-latest-update" class="text-xl font-bold text-teal-400">–</div>
+                        <div class="text-xs text-slate-400">อัปเดตล่าสุด</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Status Banner -->
+        <div id="security-status" class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                <div>
+                    <p class="text-sm font-semibold text-white">ระบบป้องกัน API</p>
+                    <p class="text-[10px] text-slate-400">
+                        API Keys ถูกปกป้องด้วย Rate Limiting + Request Validation
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="api-rate-limit" class="text-[10px] px-2 py-1 rounded bg-slate-800 text-slate-300">
+                    <i class="fa-solid fa-check-circle text-emerald-400 mr-1"></i> API ปลอดภัย
+                </span>
+                <span id="last-sync" class="text-[10px] px-2 py-1 rounded bg-slate-800 text-slate-300">
+                    <i class="fa-solid fa-sync text-emerald-400 mr-1"></i> Sync: <span id="sync-time">วันที่และเวลาปัจจุบัน</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="relative w-full sm:w-96">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="search-input" placeholder="ค้นหาชื่อ Mod, Shader หรือคีย์เวิร์ด..."
+                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-all">
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+                <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition-all shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i> ทั้งหมด
+                </button>
+                <button data-filter="mod" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 transition-all">
+                    <i class="fa-solid fa-puzzle-piece mr-1.5"></i> Mods
+                </button>
+                <button data-filter="plugin" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 transition-all">
+                    <i class="fa-solid fa-plug mr-1.5"></i> Plugins
+                </button>
+                <button data-filter="shader" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 transition-all">
+                    <i class="fa-solid fa-sun mr-1.5"></i> Shaders
+                </button>
+                <button data-filter="resourcepack" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 transition-all">
+                    <i class="fa-solid fa-image mr-1.5"></i> Resource Packs
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-cubes text-emerald-400"></i> โปรเจกทั้งหมด
+            </h2>
+            <div class="flex items-center gap-3">
+                <span id="result-count" class="text-xs text-slate-500"></span>
+                <select id="sort-select" class="bg-slate-900 border border-slate-800 text-slate-300 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
+                    <option value="updated">อัปเดตล่าสุด</option>
+                    <option value="name">ชื่อ ก–ฮ</option>
+                    <option value="downloads">ดาวน์โหลดมากสุด</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="animate-pulse bg-slate-900 rounded-2xl p-6 border border-slate-800 h-64 flex flex-col justify-between col-span-full">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-slate-800 rounded-xl"></div>
+                    <div class="space-y-2 flex-grow">
+                        <div class="h-4 bg-slate-800 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <div class="h-10 bg-slate-800 rounded-xl"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="glass-panel border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>© 2026 NonKungCh Projects Update Hub. Developed with ❤️ for Minecraft Community.</p>
+            <div class="flex items-center justify-center gap-4 mt-2">
+                <a href="/" class="hover:text-emerald-400">อัปเดตล่าสุด</a>
+                <span>•</span>
+                <a href="/projects" class="hover:text-emerald-400">โปรเจกทั้งหมด</a>
+                <span>•</span>
+                <a href="https://modrinth.com/user/NonKungCh" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400">Modrinth</a>
+                <span>•</span>
+                <a href="https://www.curseforge.com/members/nonkungch/projects" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400">CurseForge</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>setTimeout(function(){var o=document.getElementById('loading-overlay');if(o)o.style.display='none';},15000);</script>
+    <script src="/assets/app.js" defer></script>
+    <script>
+        // Register service worker for notifications
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/assets/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                        updateSyncTime();
+                    })
+                    .catch(err => {
+                        console.warn('ServiceWorker registration failed:', err);
+                    });
+            });
+        }
+        
+        function updateSyncTime() {
+            const now = new Date();
+            const timeString = now.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('sync-time').textContent = timeString;
+        }
+        updateSyncTime();
+    </script>
+</body>
+</html>
